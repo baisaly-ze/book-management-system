@@ -1,0 +1,246 @@
+/* =========================
+   🔥 NAVBAR (ONLY FINISHED)
+   ========================= */
+.finished-page .navbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 20px 40px;
+  gap: 20px;
+}
+
+.finished-page .logo {
+  font-size: 30px;
+  font-weight: bold;
+  cursor: pointer;
+  color: #f5e6d3;
+}
+
+/* SEARCH CENTER */
+.finished-page .search-wrapper {
+  flex: 1;
+  display: flex;
+  justify-content: center;
+  position: relative;
+}
+
+.finished-page .search-bar {
+  width: 60%;
+  max-width: 500px;
+  padding: 10px 40px 10px 16px;
+  border-radius: 25px;
+  border: 1px solid rgba(229,183,130,0.3);
+  background: rgba(255,255,255,0.06);
+  color: #f5e6d3;
+  outline: none;
+}
+
+/* CLEAR BUTTON */
+.finished-page .clear-btn {
+.clear-btn {
+  position: absolute;
+  right: 360px;
+  top: 50%;
+  transform: translateY(-50%);
+  z-index: 3;
+  font-size: 14px;
+  color: #e5b782;
+  cursor: pointer;
+}
+}
+
+/* LOGOUT */
+.finished-page .logout-btn {
+  background: transparent;
+  border: 1px solid rgba(229,183,130,0.4);
+  color: #e5b782;
+  padding: 6px 14px;
+  border-radius: 20px;
+  cursor: pointer;
+}
+
+/* =========================
+   🔥 HEADER
+   ========================= */
+.finished-page .tbr-header {
+  margin-bottom: 30px;
+}
+
+/* =========================
+   🔥 GRID (SAME AS TBR)
+   ========================= */
+.finished-page .grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(160px, 1fr));
+  gap: 22px;
+}
+
+/* =========================
+   🔥 CARD (SAME AS TBR)
+   ========================= */
+.finished-page .book-card {
+  background: rgba(255,255,255,0.05);
+  padding: 14px;
+  border-radius: 16px;
+  text-align: center;
+  /* height: 410px; */
+  backdrop-filter: blur(10px);
+  border: 1px solid rgba(229,183,130,0.15);
+  transition: all 0.3s ease;
+}
+
+.finished-page .book-card:hover {
+  transform: translateY(-5px);
+  border-color: rgba(229,183,130,0.4);
+}
+
+/* =========================
+   🖼 IMAGE (ONLY DIFFERENCE)
+   ========================= */
+.finished-page .book-card img {
+  width: 100%;
+  height: 190px;
+  object-fit: cover;
+  border-radius: 10px;
+}
+
+
+/* =========================
+   TEXT
+   ========================= */
+.finished-page .book-card h4 {
+  margin-top: 10px;
+  font-size: 14px;
+  color: #f5e6d3;
+}
+
+.finished-page .book-card p {
+  font-size: 12px;
+  opacity: 0.7;
+}
+
+/* =========================
+   ⭐ RATING
+   ========================= */
+.finished-page .book-card span {
+  font-size: 11px;
+}
+
+.finished-page .rating-box {
+  display: flex;
+  justify-content: center;
+  gap: 6px;
+  margin-top: 6px;
+}
+
+/* INPUT */
+.finished-page .rating-box input {
+  width: 45px;
+  padding: 4px;
+  font-size: 11px;
+  border-radius: 6px;
+  border: none;
+  text-align: center;
+  background: rgba(255,255,255,0.08);
+  color: #f5e6d3;
+}
+
+.finished-page input::-webkit-inner-spin-button,
+.finished-page input::-webkit-outer-spin-button {
+  -webkit-appearance: none;
+  margin: 0;
+}
+
+/* SAVE BUTTON */
+.finished-page .save-bt {
+  padding: 4px 8px;
+  font-size: 11px;
+  border-radius: 12px;
+  background: rgba(229,183,130,0.2);
+  color: #e5b782;
+  border: none;
+  cursor: pointer;
+}
+
+.finished-page .save-bt:hover {
+  background: rgba(229,183,130,0.35);
+}
+
+/* FAVORITE BUTTON */
+.finished-page .fav-bt {
+  padding: 4px 8px;
+  font-size: 11px;
+  border-radius: 12px;
+  background: rgba(255,215,0,0.15);
+  color: #ffd700;
+  border: none;
+  cursor: pointer;
+}
+
+.finished-page .fav-bt:hover {
+  background: rgba(255,215,0,0.3);
+}
+
+/* NOTES */
+.finished-page .notes {
+  font-size: 10px;
+  opacity: 0.7;
+  margin-top: 6px;
+}
+
+/* REMOVE BUTTON */
+.finished-page .actions button {
+  width: 28px;
+  height: 28px;
+  font-size: 12px;
+}
+
+/* =========================
+   📱 MOBILE FIX (SAME STYLE AS TBR)
+   ========================= */
+@media (max-width: 768px) {
+
+  .finished-page .navbar {
+    display: grid;
+    grid-template-columns: 1fr auto;
+    grid-template-rows: auto auto;
+    grid-template-areas:
+      "logo logout"
+      "search search";
+    padding: 15px 20px;
+    gap: 12px;
+  }
+
+  .finished-page .logo {
+    grid-area: logo;
+  }
+
+  .finished-page .logout-btn {
+    grid-area: logout;
+    justify-self: end;
+  }
+
+  .finished-page .search-wrapper {
+    grid-area: search;
+    width: 100%;
+    position: relative;
+  }
+
+  .finished-page .search-bar {
+    width: 100%;
+  }
+
+  .finished-page .clear-btn {
+    right: 12px;
+  }
+
+  /* SAME GRID AS TBR */
+  .finished-page .grid {
+    grid-template-columns: repeat(2, 1fr);
+    gap: 14px;
+  }
+.finished-page .book-card img {
+    height: 190px;
+  }
+
+}

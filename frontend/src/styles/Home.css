@@ -1,0 +1,364 @@
+:root {
+    --color-bg: #181008; /* Very dark warm brown */
+    --color-text: #FDFBF7; /* Soft cream */
+    --color-text-light: #E6D8C8; /* Warm light beige */
+    --color-accent: #E5B782; /* Warm gold */
+    
+    --font-serif: 'Playfair Display', serif;
+    --font-sans: 'Inter', sans-serif;
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+
+body, html {
+    width: 100%;
+    min-height: 100%;
+    background-color: var(--color-bg);
+    color: var(--color-text);
+    font-family: var(--font-serif);
+
+    overflow-x: hidden;   /* only block sideways scroll */
+    overflow-y: auto;     /* allow vertical scroll */
+
+    position: relative;
+    z-index: 0;
+}
+
+
+
+.home-page {
+    height: 100vh;
+    overflow: hidden;
+ 
+
+    display: flex;
+    flex-direction: column;
+    /* padding-top: 80px; */
+}
+
+  body::before {
+    content: '';
+    position: absolute;
+    /* position: fixed; */
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    /* background-image: url('https://images.unsplash.com/photo-1481627834876-b7833e8f5570?q=80&w=2560&auto=format&fit=crop'); */
+
+    
+    /* background-image: url('https://wallpaperaccess.com/full/6410235.jpg');  */
+
+     background-image: url('/trybg1.png');
+
+    /* background-image: url('https://i.pinimg.com/1200x/62/0c/b7/620cb78e191818b4a6da113f8028cfe6.jpg'); */
+
+    /* background-image: url('https://i.pinimg.com/736x/a9/48/da/a948daa1c521d348893356ac8d74d6c2.jpg'); */
+/* background-image: url('https://i.pinimg.com/736x/9a/9b/ef/9a9beffde75d51343fab992b4b3517bc.jpg'); */
+
+    background-size: cover;
+    background-position: center;
+    z-index: -2;
+    animation: slowZoom 40s linear infinite alternate;
+}
+
+.home-page::after {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+   
+    /* background: linear-gradient(135deg, rgba(60, 35, 15, 0.65) 0%, rgba(20, 10, 5, 0.85) 100%); */
+
+    background: linear-gradient(135deg, rgba(48, 67, 92, 0.50) 0%, rgba(5, 14, 20, 0.78) 100%);
+    z-index: -1;
+    pointer-events: none;
+}
+
+@keyframes slowZoom {
+    0% { transform: scale(1); }
+    100% { transform: scale(1.08); }
+}
+
+/* Texture & Glow */
+.grain-overlay {
+    /* position: absolute; */
+    position: fixed;
+    inset: 0;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    pointer-events: none;
+    z-index: 10;
+    opacity: 0.25;
+    background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noiseFilter'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noiseFilter)'/%3E%3C/svg%3E");
+}
+
+.ambient-glow {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    width: 70vw;
+    height: 70vw;
+    background: radial-gradient(circle, rgba(229, 183, 130, 0.12) 0%, rgba(24, 16, 8, 0) 65%);
+    border-radius: 50%;
+    z-index: 0;
+    pointer-events: none;
+}
+
+#particles-canvas {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    z-index: 1;
+    pointer-events: none;
+}
+
+/* Navbar */
+.navbar {
+    position: absolute;
+    /* position: relative; */
+    top: 0;
+    left: 0;
+    width: 100%;
+    padding: 2.5rem 4rem;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    z-index: 20;
+    height: 80px;
+    flex-wrap: wrap;
+}
+
+
+.logo {
+    font-size: 2rem;
+    font-weight: 500;
+    font-style: italic;
+    letter-spacing: 0.05em;
+    font-family: var(--font-serif);
+    text-shadow: 0 2px 4px rgba(0,0,0,0.5);
+     white-space: nowrap;   /* 🔥 ADD */
+    flex-shrink: 0;     
+}
+
+.login-btn {
+    background: transparent;
+    border: none;
+    font-family: var(--font-sans);
+    font-size: 0.85rem;
+    text-transform: uppercase;
+    letter-spacing: 0.15em;
+    color: var(--color-text);
+    cursor: pointer;
+    position: relative;
+    padding-bottom: 4px;
+    transition: color 0.3s ease;
+    text-shadow: 0 2px 4px rgba(0,0,0,0.5);
+
+      white-space: nowrap;   /* 🔥 ADD */
+    flex-shrink: 0;     
+}
+
+.login-btn::after {
+    content: '';
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    width: 100%;
+    height: 1px;
+    background-color: var(--color-accent);
+    transform: scaleX(0);
+    transform-origin: right;
+    transition: transform 0.4s ease;
+}
+
+.login-btn:hover {
+    color: var(--color-accent);
+}
+
+.login-btn:hover::after {
+    transform: scaleX(1);
+    transform-origin: left;
+}
+
+a {
+    color: inherit;
+    text-decoration: none;
+}
+
+
+
+.hero {
+    flex: 1;   
+    width: 100%;
+/* height: 100vh; */
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+/* padding-top: 80px; */
+    padding: 0 2rem;
+    overflow: hidden;
+}
+
+
+.hero-content {
+    max-width: 800px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+}
+
+.greeting {
+    font-size: 3.5rem;
+    font-weight: 400;
+    font-style: italic;
+    /* color: var(--color-accent); */
+    color:  #ffb056;
+    margin-bottom: 1.5rem;
+    min-height: 4.5rem;
+    text-shadow: 0 4px 12px rgba(0,0,0,0.4);
+}
+
+.fade-up {
+    font-size: 1.5rem;
+    line-height: 1.8;
+    color: var(--color-text-light);
+    opacity: 0;
+    transform: translateY(20px);
+    text-shadow: 0 2px 8px rgba(0,0,0,0.5);
+}
+
+.line-1 {
+    margin-bottom: 0.5rem;
+}
+
+.line-2 {
+    margin-bottom: 3.5rem;
+    font-size: 1.4rem;
+}
+
+.cta-btn {
+    /* background-color: rgba(255, 255, 255, 0.08); */
+    background-color: var(--color-accent);
+    color: #181008;
+    border: 1px solid rgba(255, 255, 255, 0.2);
+    padding: 1.1rem 3rem;
+    font-family: var(--font-sans);
+    font-size: 0.9rem;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    border-radius: 50px;
+    cursor: pointer;
+    opacity: 0;
+    transform: scale(0.95);
+    transition: all 0.4s cubic-bezier(0.25, 1, 0.5, 1);
+    backdrop-filter: blur(8px);
+    -webkit-backdrop-filter: blur(8px);
+    box-shadow: 0 4px 20px rgba(0,0,0,0.15);
+  
+}
+
+.cta-btn:hover {
+    transform: scale(1.10);
+    background-color: var(--color-accent);
+    border-color: var(--color-accent);
+    color: #181008;
+    box-shadow: 0 8px 25px rgba(229, 183, 130, 0.3);
+}
+
+/* Animations */
+.fade-up.visible {
+    animation: fadeUpAnim 1.5s cubic-bezier(0.25, 1, 0.5, 1) forwards;
+}
+
+.fade-scale.visible {
+    animation: fadeScaleAnim 1.5s cubic-bezier(0.25, 1, 0.5, 1) forwards;
+}
+
+@keyframes fadeUpAnim {
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+@keyframes fadeScaleAnim {
+    to {
+        opacity: 1;
+        transform: scale(1);
+    }
+}
+
+/* Custom caret for typewriter */
+.type-text::after {
+    content: '|';
+    animation: blink 1s step-end infinite;
+    color: var(--color-accent);
+    margin-left: 5px;
+    font-style: normal;
+}
+
+@keyframes blink {
+    0%, 100% { opacity: 1; }
+    50% { opacity: 0; }
+}
+
+@media (max-width: 768px) {
+
+ body::before {
+        background-image: url('https://i.pinimg.com/1200x/76/7b/22/767b22ea31fb9eea38b23b26c2b4ac71.jpg');
+        background-position: center center;
+        background-size: cover;
+        animation: none; /* optional, removes zoom on mobile */
+    } 
+
+
+
+    .greeting { font-size: 2.5rem; min-height: 3.5rem; }
+    .fade-up { font-size: 1.2rem; }
+    .line-2 { font-size: 1.1rem; }
+     .navbar {
+        padding: 1rem 1.2rem;
+        height: 70px;
+        
+    }
+
+    .hero {
+        margin-bottom: 60px;
+        /* padding: 0 1rem; */
+    }
+
+    .logo {
+        font-size: 1.2rem;
+    }
+
+    .login-btn {
+        font-size: 0.75rem;
+        letter-spacing: 0.1em;
+        top: 5px;
+    }
+
+    .cta-btn {
+        padding: 1.5rem 2.5rem;
+        font-size: 0.8rem;
+    
+    transform: scale(1.02);
+    background-color: var(--color-accent);
+    border-color: var(--color-accent);
+    color: #181008;
+    box-shadow: 0 8px 25px rgba(229, 183, 130, 0.3);
+}
+}

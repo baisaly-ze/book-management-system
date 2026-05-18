@@ -1,0 +1,409 @@
+/* .tbr-bg {
+  min-height: 100vh;
+  background: url("https://wallpaperaccess.com/full/6410235.jpg")
+    no-repeat center/cover;
+  position: relative;
+  overflow-y: auto;
+} */
+
+
+/* .tbr-bg {
+  position: relative;
+
+  min-height: 100vh;   
+  height: auto;      
+
+
+  overflow-x: hidden;
+
+background: none;
+  animation: slowZoom 50s ease-in-out infinite alternate;
+} */
+
+
+html {
+  scroll-behavior: smooth;
+}
+
+
+/* =========================
+   🌄 BACKGROUND
+   ========================= */
+.tbr-bg {
+  position: relative;
+  width: 100%;
+}
+
+.tbr-bg-layer {
+  position: fixed;
+  inset: 0;
+  z-index: 0;
+
+  background: url("https://wallpaperaccess.com/full/6410235.jpg")
+
+  /* background: url("/trybg1.png") */
+    no-repeat center center/cover;
+
+   
+
+  animation: slowZoom 50s ease-in-out infinite alternate;
+}
+
+/* OVERLAY */
+.overlay {
+  position: fixed;
+   /* position: absolute; */
+  inset: 0;
+  z-index: 1;
+pointer-events: none;
+  background:
+    radial-gradient(circle at 30% 30%, rgba(229, 183, 130, 0.15), transparent 60%),
+    linear-gradient(to bottom, rgba(20, 12, 8, 0.65), rgba(20, 12, 8, 0.9));
+
+  backdrop-filter: blur(5px);
+}
+
+body {
+  overflow-x: hidden;
+}
+
+/* =========================
+   🌐 GLOBAL NAVBAR (ALL PAGES)
+   ========================= */
+/* =========================
+   🌐 NAVBAR (FIXED DESKTOP)
+   ========================= */
+.navbar {
+  position: relative;
+  z-index: 3;
+
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+
+  padding: 20px 40px;
+  color: #f5e6d3;
+  font-family: "Playfair Display", serif;
+}
+
+/* LOGO */
+.logo {
+  font-size: 30px;
+  font-weight: bold;
+  cursor: pointer;
+}
+
+/* SEARCH WRAPPER */
+.search-wrapper {
+  flex: 1;
+  display: flex;
+  justify-content: center;
+  position: relative;
+  z-index: 3;
+}
+
+/* SEARCH BAR */
+.search-bar {
+  width: 60%;
+  max-width: 500px;
+
+  padding: 10px 40px 10px 16px;
+  border-radius: 25px;
+
+  background: rgba(255, 255, 255, 0.06);
+  backdrop-filter: blur(8px);
+
+  border: 1px solid rgba(229, 183, 130, 0.25);
+
+  color: #f5e6d3;
+  font-size: 14px;
+
+  outline: none;
+
+  z-index: 3;
+}
+
+
+ .clear-btn {
+  position: absolute;
+  right: 380px;
+  top: 50%;
+  transform: translateY(-50%);
+  z-index: 3;
+  font-size: 14px;
+  color: #e5b782;
+  cursor: pointer;
+}
+
+/* LOGOUT */
+.logout-btn {
+  background: transparent;
+  border: 1px solid rgba(229, 183, 130, 0.4);
+  color: #e5b782;
+  padding: 6px 14px;
+  border-radius: 20px;
+  cursor: pointer;
+}
+
+.home-btn {
+  background: transparent;
+  border: 1px solid rgba(229, 183, 130, 0.4);
+  color: #e5b782;
+  padding: 6px 14px;
+  border-radius: 20px;
+  cursor: pointer;
+  margin-right: 10px;
+}
+
+
+.logout-btn:hover,
+.home-btn:hover {
+   transform: scale(1.02);
+    background-color: var(--color-accent);
+    border-color: var(--color-accent);
+    color: #181008;
+    box-shadow: 0 8px 25px rgba(229, 183, 130, 0.3)
+}
+
+/* =========================
+   📦 CONTENT
+   ========================= */
+.tbr-content {
+  position: relative;
+  z-index: 2;
+
+  padding: 40px;
+  padding-bottom: 140px;
+
+  max-width: 1400px;
+  margin: 0 auto;
+}
+
+/* HEADER */
+.tbr-header h1 {
+  font-family: "Playfair Display", serif;
+  color: #d2bf9e;
+}
+
+.tbr-header p {
+  margin-top: 6px;
+  opacity: 0.7;
+}
+
+/* SECTION */
+.section-title {
+  margin: 25px 0 15px;
+  font-family: "Playfair Display", serif;
+}
+
+/* =========================
+   📚 GRID (GLOBAL)
+   ========================= */
+.grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(160px, 1fr));
+  gap: 22px;
+}
+
+/* =========================
+   📕 CARD (TBR STYLE)
+   ========================= */
+.book-card {
+  background: rgba(255,255,255,0.05);
+  padding: 14px;
+  border-radius: 16px;
+  text-align: center;
+  backdrop-filter: blur(10px);
+  border: 1px solid rgba(229,183,130,0.15);
+  transition: all 0.3s ease;
+}
+
+.book-card:hover {
+  transform: translateY(-5px);
+  border-color: rgba(229,183,130,0.4);
+}
+
+/* IMAGE */
+.book-card img {
+  width: 100%;
+  height: 190px;
+  object-fit: cover;
+  border-radius: 10px;
+}
+
+/* TEXT */
+.book-card h4 {
+  margin-top: 10px;
+  font-size: 14px;
+  color: #f5e6d3;
+}
+
+.book-card p {
+  font-size: 12px;
+  opacity: 0.7;
+}
+
+/* BUTTON */
+.book-card button {
+  margin-top: 10px;
+  padding: 6px 10px;
+  border-radius: 20px;
+  border: none;
+  background: rgba(229,183,130,0.2);
+  color: #e5b782;
+  cursor: pointer;
+  transition: 0.3s;
+}
+
+.book-card button:hover {
+  background: rgba(229,183,130,0.35);
+}
+
+/* ACTIONS */
+.actions {
+  display: flex;
+  justify-content: space-between;
+  margin-top: 10px;
+}
+
+.start-btn {
+  flex: 1;
+  margin-right: 5px;
+}
+
+.remove-btn {
+  width: 35px;
+}
+
+/* EMPTY */
+.empty {
+  opacity: 0.6;
+  font-size: 14px;
+}
+
+/* =========================
+   ➕ MANUAL FORM
+   ========================= */
+
+.span-txt {
+  font-size: 15px;
+  opacity: 0.7;
+  margin-top: 10px;
+  /* display: block; */
+}
+
+.manual-btn {
+  margin-top: 10px;
+  padding: 8px 14px;
+  border-radius: 20px;
+  border: 1px solid rgba(229,183,130,0.4);
+  /* background: transparent; */
+  background-color: rgb(15, 8, 0);
+  color: #e5b782;
+  cursor: pointer;
+}
+
+.manual-form {
+  margin-top: 20px;
+  padding: 20px;
+  border-radius: 16px;
+  background: rgba(255,255,255,0.05);
+  backdrop-filter: blur(10px);
+  border: 1px solid rgba(229,183,130,0.2);
+}
+
+.manual-form input {
+  width: 100%;
+  margin-top: 10px;
+  padding: 10px;
+  border-radius: 10px;
+  border: none;
+  outline: none;
+  background: rgba(255,255,255,0.1);
+  color: #f5e6d3;
+}
+
+.form-actions {
+  display: flex;
+  gap: 10px;
+  margin-top: 15px;
+}
+.manual-helper{
+  font-size: 13px;
+  opacity: 0.7;
+  margin-top: 10px;
+  margin-bottom: 8px;
+}
+
+.form-actions button {
+  padding: 8px 14px;
+  border-radius: 20px;
+  border: 1px solid rgba(229,183,130,0.4);
+  background-color: rgb(249, 168, 75);
+}
+
+/* =========================
+   📱 MOBILE (GLOBAL FIX)
+   ========================= */
+/* @media (max-width: 768px) { */
+
+  /* @media (max-width: 768px) { */
+
+@media (max-width: 768px) {
+
+   .navbar {
+    display: grid;
+
+    grid-template-columns: 1fr auto;
+    grid-template-rows: auto auto;
+
+    grid-template-areas:
+      "logo logout"
+      "search search";
+
+    padding: 15px 20px;
+    gap: 12px;
+  }
+
+  .logo {
+    grid-area: logo;
+      font-size: 22px;
+  }
+
+  .logout-btn {
+    grid-area: logout;
+    justify-self: end;
+  }
+
+  .search-wrapper {
+    grid-area: search;
+    width: 100%;
+    position: relative;
+  }
+
+  .search-bar {
+    width: 100%;
+  }
+
+  .clear-btn {
+    right: 12px;
+  }
+/* input {
+  pointer-events: auto;
+} */
+  .tbr-content {
+    padding: 20px;
+    padding-top: 60px;
+  }
+
+  /* ⭐ GLOBAL 2 CARDS PER ROW */
+  .grid {
+    grid-template-columns: repeat(2, 1fr);
+    gap: 14px;
+  }
+
+  
+}
+
+
+ 
