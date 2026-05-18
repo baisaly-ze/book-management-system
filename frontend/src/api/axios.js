@@ -1,7 +1,12 @@
 import axios from "axios";
 
 const API  = axios.create({
-    baseURL: "http://localhost:5000/api",
+    // baseURL: "http://localhost:5000/api",
+
+    
+    baseURL: "https://booktracker-backend-as37.onrender.com/api",
+
+
 })
 
 // ✅ attach token automatically
